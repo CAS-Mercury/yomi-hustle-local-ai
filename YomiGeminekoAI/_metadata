@@ -1,0 +1,13 @@
+{
+  "name": "YomiGeminekoAI",
+  "friendly_name": "Gemineko Local AI",
+  "description": "Standalone zero-dependency Singleplayer AI mod for Your Only Move Is HUSTLE with real-time headless combo planning (supports P2 AI, P1 AI, AI vs AI, and 3 difficulty presets; disabled in multiplayer).",
+  "author": "CAS-Mercury & Gemineko",
+  "version": "1.0.0",
+  "link": "https://github.com/CAS-Mercury/yomi-hustle-local-ai",
+  "id": "YomiGeminekoAI",
+  "overwrites": false,
+  "requires": [""],
+  "priority": 0,
+  "client_side": true
+}

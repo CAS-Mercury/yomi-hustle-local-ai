@@ -1,0 +1,10 @@
+{
+  "ai_mode": "p2",
+  "difficulty": "standard",
+  "combo_planner": true,
+  "save_match_log": false,
+  "fallback_mode": "safe_continue",
+  "logging": {
+    "events": false
+  }
+}
