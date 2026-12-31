@@ -1,0 +1,13 @@
+{
+  "ai_mode": "p2",
+  "host": "127.0.0.1",
+  "port": 18765,
+  "timeout_ms": 120000,
+  "timeout_behavior": "wait",
+  "auto_reconnect": true,
+  "reconnect_interval_ms": 2000,
+  "fallback_mode": "safe_continue",
+  "logging": {
+    "events": false
+  }
+}

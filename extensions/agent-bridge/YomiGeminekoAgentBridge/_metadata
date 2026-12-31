@@ -1,0 +1,13 @@
+{
+  "name": "YomiGeminekoAgentBridge",
+  "friendly_name": "Gemineko Agent Bridge",
+  "description": "Optional localhost-only external agent bridge for Your Only Move Is HUSTLE Singleplayer (pairs with YomiGeminekoAI or runs standalone; supports MCP, LLM bots, and custom Python agents; disabled in multiplayer).",
+  "author": "CAS-Mercury & Gemineko",
+  "version": "1.0.0",
+  "link": "https://github.com/CAS-Mercury/yomi-hustle-local-ai/tree/main/extensions/agent-bridge",
+  "id": "YomiGeminekoAgentBridge",
+  "overwrites": false,
+  "requires": [""],
+  "priority": 0,
+  "client_side": true
+}

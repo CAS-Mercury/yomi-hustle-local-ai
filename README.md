@@ -48,6 +48,10 @@ The script checks:
 - `LocalPolicy.gd` constant table parsing (and exact parity check if an external `yomih_policy.py` reference is present or passed via `YOMIH_POLICY_SRC`).
 - Packaging and CRC verification of `YomiGeminekoAI.zip` (14 POSIX-path entries).
 
+## Optional Extension: Agent Bridge (MCP / LLM / Python SDK)
+
+The base `YomiGeminekoAI` mod stays strictly offline with zero network code. If you want to connect an **MCP assistant**, an **OpenAI-compatible LLM bot**, or a **custom Python agent**, install the optional companion mod in [`extensions/agent-bridge/`](extensions/agent-bridge/README.md) (`YomiGeminekoAgentBridge.zip`, hotkey `[F9]`, localhost-only `ws://127.0.0.1:18765`, zero third-party Python dependencies).
+
 ## Development Transparency & License
 
 This project was built collaboratively by **CAS-Mercury** with AI-assisted engineering. Released under the [MIT License](LICENSE).
@@ -65,4 +69,5 @@ This project was built collaboratively by **CAS-Mercury** with AI-assisted engin
   - 连招规划：`Combo` 开关（无头沙盒模拟推演，支持远离 DI 校验、斩杀收尾优先、追击延伸与确反评估）
   - 对战日志：`Log` 开关（开启后将每回合 JSONL 记录保存到 `user://yomi_gemineko_ai_logs/`）
 - **安装方法**：从 [Releases](https://github.com/CAS-Mercury/yomi-hustle-local-ai/releases) 下载 `YomiGeminekoAI.zip`，放入游戏根目录的 `mods/` 文件夹，进入单人模式后按 **`F8`** 即可打开面板。
+- **可选智能体桥接拓展（MCP / LLM / Python SDK）**：如需接入外部 AI 助手或自定义 Python 策略，请使用独立的 [`extensions/agent-bridge/`](extensions/agent-bridge/README.md) 拓展（`YomiGeminekoAgentBridge.zip`，快捷键 **`F9`**，仅限本机 `127.0.0.1`，Python 端零第三方依赖）。本体 Mod 始终保持纯离线零联网。
 - **开发说明与协议**：由 CAS-Mercury 与 AI 协作开发，基于 [MIT License](LICENSE) 开源。
