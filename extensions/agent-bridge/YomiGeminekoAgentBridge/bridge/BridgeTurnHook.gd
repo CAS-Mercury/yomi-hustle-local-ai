@@ -267,7 +267,7 @@ func _on_daemon_disconnected(_details: Dictionary) -> void:
 
 func _on_daemon_message(envelope: Dictionary) -> void:
 	var msg_type = str(envelope.get("type", ""))
-	if msg_type != "decision":
+	if msg_type != "action_decision" and msg_type != "decision":
 		return
 	if _game == null or not is_instance_valid(_game) or _match_ended:
 		return

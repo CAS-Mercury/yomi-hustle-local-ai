@@ -176,7 +176,7 @@ class AgentServer:
             policy_id=self.agent.policy_id,
             notes=decision.notes,
         )
-        await conn.send_text(encode_envelope("decision", decision_payload))
+        await conn.send_text(encode_envelope("action_decision", decision_payload))
 
 
 def run_agent(

@@ -7,6 +7,7 @@ const VALID_TIMEOUT_BEHAVIORS := ["wait", "fallback"]
 var bridge_client: Node = null
 var turn_hook: Node = null
 var options_ui: CanvasLayer = null
+var kit_exporter = null
 var mod_config = {}
 var mod_metadata = {}
 
@@ -37,6 +38,15 @@ func _ready() -> void:
 	turn_hook.connect("status_changed", self, "_on_turn_hook_status_changed")
 	turn_hook.attach(mod_config, bridge_client)
 
+	var exporter_script = load(base_dir + "/bridge/KitExporter.gd")
+	if exporter_script != null:
+		kit_exporter = exporter_script.new()
+		var export_res = kit_exporter.ensure_exported(base_dir, mod_config, false)
+		if bool(export_res.get("ok", false)):
+			print("[YomiGeminekoAgentBridge] kit ready at %s" % str(export_res.get("kit_dir", "")))
+		else:
+			printerr("[YomiGeminekoAgentBridge] kit export warning: %s" % str(export_res.get("error", "")))
+
 	var ui_script = load(base_dir + "/ui/BridgeOptions.gd")
 	if ui_script != null:
 		options_ui = ui_script.new()
@@ -44,6 +54,8 @@ func _ready() -> void:
 		options_ui.configure(mod_config)
 		options_ui.connect("config_changed", self, "_on_config_changed")
 		options_ui.connect("reconnect_requested", self, "_on_reconnect_requested")
+		options_ui.connect("copy_mcp_requested", self, "_on_copy_mcp_requested")
+		options_ui.connect("open_kit_requested", self, "_on_open_kit_requested")
 		options_ui.update_runtime_snapshot(turn_hook.get_status())
 
 	if str(mod_config.get("ai_mode", "p2")) != "off":
@@ -72,6 +84,8 @@ func _on_config_changed(updated_config: Dictionary) -> void:
 			bridge_client.connect_to_daemon(true)
 	if turn_hook != null and turn_hook.has_method("update_config"):
 		turn_hook.update_config(mod_config)
+	if kit_exporter != null:
+		kit_exporter.ensure_exported(_script_base_dir(), mod_config, false)
 
 
 func _on_reconnect_requested() -> void:
@@ -79,6 +93,36 @@ func _on_reconnect_requested() -> void:
 		return
 	bridge_client.disconnect_from_daemon("manual_reconnect", false)
 	bridge_client.connect_to_daemon(true)
+
+
+func _on_copy_mcp_requested() -> void:
+	if kit_exporter == null:
+		if options_ui != null:
+			options_ui.show_feedback("Kit exporter unavailable", true)
+		return
+	var res = kit_exporter.ensure_exported(_script_base_dir(), mod_config, false)
+	if bool(res.get("ok", false)):
+		OS.set_clipboard(str(res.get("mcp_json", "")))
+		if options_ui != null:
+			options_ui.show_feedback("Copied MCP JSON (port %s, %s)" % [str(res.get("port", "")), str(res.get("side", ""))], false)
+	else:
+		if options_ui != null:
+			options_ui.show_feedback(str(res.get("error", "Export failed")), true)
+
+
+func _on_open_kit_requested() -> void:
+	if kit_exporter == null:
+		if options_ui != null:
+			options_ui.show_feedback("Kit exporter unavailable", true)
+		return
+	var res = kit_exporter.ensure_exported(_script_base_dir(), mod_config, false)
+	if bool(res.get("ok", false)):
+		OS.shell_open(kit_exporter.get_shell_open_path(str(res.get("kit_dir", ""))))
+		if options_ui != null:
+			options_ui.show_feedback("Opened kit folder", false)
+	else:
+		if options_ui != null:
+			options_ui.show_feedback(str(res.get("error", "Export failed")), true)
 
 
 func _normalize_config(defaults: Dictionary, overrides: Dictionary) -> Dictionary:

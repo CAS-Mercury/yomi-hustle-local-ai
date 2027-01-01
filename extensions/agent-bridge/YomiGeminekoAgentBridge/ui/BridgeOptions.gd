@@ -2,6 +2,8 @@ extends CanvasLayer
 
 signal config_changed(updated_config)
 signal reconnect_requested()
+signal copy_mcp_requested()
+signal open_kit_requested()
 
 const MODE_OPTIONS := [
 	{"id": "off", "label": "Off"},
@@ -25,6 +27,7 @@ var _title_label: Label = null
 var _toggle_btn: Button = null
 var _detail_box: VBoxContainer = null
 var _detail_label: Label = null
+var _feedback_label: Label = null
 var _warning_label: Label = null
 var _mode_buttons = {}
 var _timeout_buttons = {}
@@ -145,10 +148,37 @@ func _build_ui() -> void:
 	reconnect_btn.connect("pressed", self, "_on_reconnect_pressed")
 	timeout_row.add_child(reconnect_btn)
 
+	var kit_row = HBoxContainer.new()
+	kit_row.add_constant_override("separation", 4)
+	_detail_box.add_child(kit_row)
+	var kit_lbl = Label.new()
+	kit_lbl.text = "Kit:"
+	kit_lbl.rect_min_size = Vector2(56, 0)
+	kit_lbl.add_color_override("font_color", Color(0.84, 0.88, 0.94, 1.0))
+	kit_row.add_child(kit_lbl)
+
+	var copy_mcp_btn = Button.new()
+	copy_mcp_btn.text = "Copy MCP"
+	copy_mcp_btn.focus_mode = Control.FOCUS_NONE
+	copy_mcp_btn.connect("pressed", self, "_on_copy_mcp_pressed")
+	kit_row.add_child(copy_mcp_btn)
+
+	var open_kit_btn = Button.new()
+	open_kit_btn.text = "Open Kit"
+	open_kit_btn.focus_mode = Control.FOCUS_NONE
+	open_kit_btn.connect("pressed", self, "_on_open_kit_pressed")
+	kit_row.add_child(open_kit_btn)
+
 	_detail_label = Label.new()
 	_detail_label.text = ""
 	_detail_label.add_color_override("font_color", Color(0.80, 0.87, 0.94, 1.0))
 	_detail_box.add_child(_detail_label)
+
+	_feedback_label = Label.new()
+	_feedback_label.text = ""
+	_feedback_label.visible = false
+	_feedback_label.add_color_override("font_color", Color(0.45, 0.94, 0.78, 1.0))
+	_detail_box.add_child(_feedback_label)
 
 	_warning_label = Label.new()
 	_warning_label.text = ""
@@ -178,6 +208,25 @@ func _on_timeout_selected(timeout_id: String) -> void:
 
 func _on_reconnect_pressed() -> void:
 	emit_signal("reconnect_requested")
+
+
+func _on_copy_mcp_pressed() -> void:
+	emit_signal("copy_mcp_requested")
+
+
+func _on_open_kit_pressed() -> void:
+	emit_signal("open_kit_requested")
+
+
+func show_feedback(message: String, is_error: bool = false) -> void:
+	if _feedback_label == null:
+		return
+	_feedback_label.text = message
+	_feedback_label.visible = message != ""
+	if is_error:
+		_feedback_label.add_color_override("font_color", Color(1.0, 0.48, 0.44, 1.0))
+	else:
+		_feedback_label.add_color_override("font_color", Color(0.45, 0.94, 0.78, 1.0))
 
 
 func _refresh_ui() -> void:

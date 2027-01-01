@@ -120,8 +120,9 @@ func is_replayable(decision_payload: Dictionary, request: Dictionary) -> bool:
 
 
 func _validate_envelope_shape(decision: Dictionary) -> String:
-	# Live v2 traffic must always use the canonical envelope contract.
-	if str(decision.get("type", "")) != "action_decision":
+	# Live v2 traffic uses "action_decision"; accept legacy "decision" too.
+	var env_type = str(decision.get("type", ""))
+	if env_type != "action_decision" and env_type != "decision":
 		return "malformed_output"
 	if str(decision.get("version", "")) != CURRENT_PROTOCOL_VERSION:
 		return "malformed_output"
